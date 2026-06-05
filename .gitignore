@@ -1,0 +1,10 @@
+/.venv
+/browser.py
+/build
+/convert_to_exe.bat
+/credentials.py
+/dist
+/gmail.py
+/main.py
+/Netflix_Code.spec
+/__pycache__
