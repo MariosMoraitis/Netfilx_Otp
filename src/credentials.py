@@ -5,6 +5,8 @@ SERVICE = 'netflix_otp'
 
 def save_credentials():
     from os import environ
+    from dotenv import load_dotenv
+    load_dotenv()
     try:
         # email = input("Gmail address: ").strip()
         # password = getpass.getpass("App Password: ").strip()
