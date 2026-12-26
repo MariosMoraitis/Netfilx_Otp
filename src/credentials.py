@@ -1,5 +1,4 @@
 import keyring
-# import getpass
 
 SERVICE = 'netflix_otp'
 
@@ -8,12 +7,16 @@ def save_credentials():
     from dotenv import load_dotenv
     load_dotenv()
     try:
-        # email = input("Gmail address: ").strip()
-        # password = getpass.getpass("App Password: ").strip()
+        email = environ['EMAIL']
+        password = environ['PASSWORD']
         
-        keyring.set_password(SERVICE, 'email', environ['EMAIL'])
-        keyring.set_password(SERVICE, 'app_password', environ['PASSWORD'])
+        keyring.set_password(SERVICE, 'email', email)
+        keyring.set_password(SERVICE, 'app_password', password)
         print('Saved to Windows Credential Manager')
+        return email, password
+    
+    except KeyError:
+        raise ValueError('Environmental file is not properly configured.')
     except Exception:
         raise
 
@@ -21,17 +24,10 @@ def load_credentials():
     try:
         email = keyring.get_password(SERVICE, 'email')
         password = keyring.get_password(SERVICE, 'app_password')
-
-        # if email is None or password is None:
-        #     raise ValueError('No credentials found.')
         
         return email, password
     except Exception:
         raise
-
-def credentials_exist() -> bool:
-    email, pw = load_credentials()
-    return email is not None and pw is not None
 
 def delete_credentials():
     _select = input('Do you wish to delete existing credentials? (y/n)\n> ').strip().lower()
