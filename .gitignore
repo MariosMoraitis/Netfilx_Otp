@@ -1,6 +1,9 @@
 /.venv
+/venv
 /build
 /convert_to_exe.bat
 /dist
 /Netflix_Code.spec
 /__pycache__
+*.pyc
+.env
